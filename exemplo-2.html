@@ -1,0 +1,43 @@
+<h1>Parametros</h1>
+
+<input type="text" id="nome" placeholder="Digite seu nome...">
+<input type="text" id="senha" placeholder="Digite sua senha...">
+
+<button onclick="cadastrar()">
+    Enviar
+</button>
+
+<button onclick="listaUsuarios()">
+    Pegar usuarios
+</button>
+
+<script>
+    const _listaDeUsuarios = [];
+
+    function cadastrar() {
+        const nome = String(document.getElementById('nome').value);
+        const senha = String(document.getElementById('senha').value);
+
+        for (const index in _listaDeUsuarios) {
+            const usuario = _listaDeUsuarios[index];
+            console.log(usuario);
+        }
+        const obj = {
+            nome: nome,
+            senha: senha
+        }
+
+        _listaDeUsuarios.push(obj);
+
+        localStorage.setItem('usuarios', JSON.stringify(_listaDeUsuarios))
+        console.log('Cadastro concluido!');
+    }
+
+    function listaUsuarios() {
+        const lista = JSON.parse(localStorage.getItem('usuarios'));
+        console.log(lista);
+        
+    }
+
+</script>
+

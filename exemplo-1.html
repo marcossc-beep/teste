@@ -1,0 +1,29 @@
+<h1>Calculadora</h1>
+
+<input type="number" id="n1" placeholder="Digite n1">
+<input type="text" id="operacao" placeholder="Digite + ou - ou * ou /">
+<input type="number" id="n2" placeholder="Digite n2">
+
+<button onclick="calcular()">
+    Calcular
+</button>
+
+<script>
+    function calcular() {
+        let numero1 = Number(document.getElementById('n1').value);
+        let numero2 = Number(document.getElementById('n2').value);
+        let operacao = String(document.getElementById('operacao').value);
+        
+        let resultado;
+        if (operacao === '+') {
+            resultado = numero1 + numero2;
+        } else if (operacao === '-') {
+            resultado = numero1 - numero2;
+        } else if (operacao === '*') {
+            resultado = numero1 * numero2;
+        } else if (operacao === '/') {
+            resultado = numero1 / numero2;
+        }
+        alert(resultado);
+    }
+</script>

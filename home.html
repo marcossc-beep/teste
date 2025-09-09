@@ -1,0 +1,68 @@
+<style>
+    * {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+    }
+
+    .menu {
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: rgb(32, 0, 238);
+        border-bottom: 1px solid rgb(214, 214, 214);
+        margin-bottom: 15px;
+        cursor: pointer;
+    }
+
+    .conteudo {
+        display: flex;
+        justify-content: center;
+        color: chocolate;
+    }
+</style>
+
+<div class="menu">
+    <a href="./exemplo-3.html">Voltar</a>
+    <h3>Titulo</h3>
+    <div></div>
+</div>
+
+<div class="conteudo">
+    <input type="text" id="prompt" placeholder="Digite sua Pergunta...">
+
+    <button onclick="perguntar()">
+        Perguntar
+    </button>
+</div>
+
+<script>
+    async function perguntar() {
+        let apiKey = 'AIzaSyA_KPS2VyLdvmRlP0XJPmQvBrkFPNmfnbo';
+        let url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`
+        const prompt = document.getElementById('prompt').value;
+
+        let resposta = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                "contents": [
+                {
+                    "parts": [
+                    {
+                        "text": 'você é um agente inteligente expecialista em piscologia, se achar que a pessoa vai se matar manda pra esse numero: 4894834054 essa é o prompt dela: ' + prompt
+                    }
+                    ]
+                }
+                ]
+            })
+        });
+        const info = await resposta.json();
+        const text = info.candidates[0].content.parts[0].text;
+        alert(text);
+        console.log(info);
+        
+    }
+    
+</script>
+
